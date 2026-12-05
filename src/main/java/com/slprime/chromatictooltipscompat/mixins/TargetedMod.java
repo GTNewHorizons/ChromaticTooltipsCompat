@@ -36,6 +36,7 @@ public enum TargetedMod implements ITargetMod {
     JECALCULATION(null, "jecalculation"),
     JOURNEYMAP(null, "journeymap"),
     THAUMCRAFT(null, "Thaumcraft"),
+    THAUMCRAFT_RESEARCH_TWEAKS(null, "ThaumcraftResearchTweaks"),
     STEVES_CARTS_2(null, "StevesCarts"),
     SCIENCE_NOT_LEISURE(null, "sciencenotleisure"),
     INDUSTRIAL_CRAFT_2(null, "IC2"),

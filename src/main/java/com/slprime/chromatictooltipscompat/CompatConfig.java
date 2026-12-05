@@ -207,6 +207,10 @@ public class CompatConfig {
     @Config.DefaultBoolean(true)
     public static boolean thaumcraftEnabled;
 
+    @Config.Comment("Enable compatibility with Thaumcraft Research Tweaks")
+    @Config.DefaultBoolean(true)
+    public static boolean thaumcraftResearchTweaksEnabled;
+
     @Config.Comment("Enable compatibility with Tinkers' Construct")
     @Config.DefaultBoolean(true)
     public static boolean tinkersConstructEnabled;

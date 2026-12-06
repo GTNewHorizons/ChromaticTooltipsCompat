@@ -171,9 +171,20 @@ public enum Mixins implements IMixins {
         .setPhase(Phase.LATE)),
 
     THAUMCRAFT(new MixinBuilder("Thaumcraft").addRequiredMod(TargetedMod.THAUMCRAFT)
-        .addClientMixins("thaumcraft.UtilsFXMixin", "thaumcraft.GuiResearchBrowserMixin")
+        .addClientMixins(
+            "thaumcraft.UtilsFXMixin",
+            "thaumcraft.GuiResearchBrowserMixin",
+            "thaumcraft.GuiResearchTableMixin")
         .setApplyIf(() -> CompatConfig.thaumcraftEnabled)
         .setPhase(Phase.LATE)),
+
+    THAUMCRAFT_RESEARCH_TWEAKS(
+        new MixinBuilder("Thaumcraft Research Tweaks").addRequiredMod(TargetedMod.THAUMCRAFT_RESEARCH_TWEAKS)
+            .addClientMixins(
+                "thaumcraftresearchtweaks.TooltipRendererMixin",
+                "thaumcraftresearchtweaks.AspectPalletUIComponentMixin")
+            .setApplyIf(() -> CompatConfig.thaumcraftResearchTweaksEnabled)
+            .setPhase(Phase.LATE)),
 
     STEVES_CARTS_2(new MixinBuilder("Steve's Carts 2").addRequiredMod(TargetedMod.STEVES_CARTS_2)
         .addClientMixins("stevescarts2.GuiBaseMixin")

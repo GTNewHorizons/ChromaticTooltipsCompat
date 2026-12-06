@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.slprime.chromatictooltips.ChromaticTooltips;
 import com.slprime.chromatictooltips.TooltipHandler;
 import com.slprime.chromatictooltips.api.TooltipContext;
 import com.slprime.chromatictooltips.api.TooltipRequest;
@@ -64,9 +65,14 @@ public class OverlayRendererMixin {
                 * tooltipInvoker.getPos().y
                 / 10000;
 
+            if (!OverlayRenderer.beginBox(ChromaticTooltips.NAME, x, y, tooltipSize.width, tooltipSize.height)) {
+                return;
+            }
+
             GL11.glScalef(OverlayConfig.scale, OverlayConfig.scale, 1.0f);
             previousContext.drawAt(x, y);
             GL11.glScalef(1.0f / OverlayConfig.scale, 1.0f / OverlayConfig.scale, 1.0f);
+            OverlayRenderer.endBox();
         }
 
     }
@@ -78,8 +84,9 @@ public class OverlayRendererMixin {
     @Inject(method = "renderOverlay", at = @At("HEAD"), remap = false)
     private static void renderOverlay(Tooltip tooltip, CallbackInfo ci) {
 
-        if (previousContext != null && (tooltip == null || RayTracing.instance()
-            .getTarget() == null)) {
+        if (previousContext != null && OverlayRenderer.isOverlayVisible()
+            && (tooltip == null || RayTracing.instance()
+                .getTarget() == null)) {
             previousContext = null;
             previousTooltip = null;
         }

@@ -148,10 +148,6 @@ public class GTTierFilterParser implements Function<String, Predicate<TooltipTar
                     return true;
                 }
 
-                if (areItemStackEqual(stack, getTransmissionComponent(tier))) {
-                    return true;
-                }
-
                 if (areItemStackEqual(stack, getTieredMachineHull(tier))) {
                     return true;
                 }
@@ -333,20 +329,6 @@ public class GTTierFilterParser implements Function<String, Predicate<TooltipTar
             case 7 -> GregtechItemList.GTPP_Casing_ZPM.get(1);
             case 8 -> GregtechItemList.GTPP_Casing_UV.get(1);
             default -> GregtechItemList.GTPP_Casing_UHV.get(1);
-        };
-    }
-
-    protected ItemStack getTransmissionComponent(int tier) {
-        return switch (tier) {
-            case 1 -> GregtechItemList.TransmissionComponent_LV.get(1);
-            case 2 -> GregtechItemList.TransmissionComponent_MV.get(1);
-            case 3 -> GregtechItemList.TransmissionComponent_HV.get(1);
-            case 4 -> GregtechItemList.TransmissionComponent_EV.get(1);
-            case 5 -> GregtechItemList.TransmissionComponent_IV.get(1);
-            case 6 -> GregtechItemList.TransmissionComponent_LuV.get(1);
-            case 7 -> GregtechItemList.TransmissionComponent_ZPM.get(1);
-            case 8 -> GregtechItemList.TransmissionComponent_UV.get(1);
-            default -> GregtechItemList.TransmissionComponent_UHV.get(1);
         };
     }
 

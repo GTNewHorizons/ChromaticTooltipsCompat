@@ -9,6 +9,8 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 @Mod(
     modid = ChromaticTooltipsCompat.MODID,
@@ -24,7 +26,7 @@ public class ChromaticTooltipsCompat {
     @SidedProxy(
         clientSide = "com.slprime.chromatictooltipscompat.ClientProxy",
         serverSide = "com.slprime.chromatictooltipscompat.CommonProxy")
-    public static CommonProxy proxy;
+    private static CommonProxy proxy;
 
     @Mod.EventHandler
     // preInit "Run before anything else. Read your config, create blocks, items, etc, and register them with the
@@ -51,6 +53,15 @@ public class ChromaticTooltipsCompat {
         proxy.serverStarting(event);
     }
 
+    public static CommonProxy proxy() {
+        return proxy;
+    }
+
+    @SideOnly(Side.CLIENT)
+    public static ClientProxy clientProxy() {
+        return (ClientProxy) proxy;
+    }
+
     public static class ModIds {
 
         public static final String NEI = "NotEnoughItems";
@@ -67,6 +78,7 @@ public class ChromaticTooltipsCompat {
         public static final String FORESTRY = "Forestry";
         public static final String AVARITIA = "Avaritia";
         public static final String MODULARUI2 = "modularui2";
+        public static final String WAILA = "Waila";
 
     }
 }

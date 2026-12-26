@@ -4,6 +4,7 @@ import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourceManagerReloadListener;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.common.MinecraftForge;
 
 import com.slprime.chromatictooltips.TooltipRegistry;
 import com.slprime.chromatictooltips.util.ItemStackFilterParser;
@@ -26,13 +27,15 @@ import com.slprime.chromatictooltipscompat.event.WawlaHandler;
 import com.slprime.chromatictooltipscompat.filter.GTTierFilterParser;
 import com.slprime.chromatictooltipscompat.util.CompatTooltipRequestResolver;
 import com.slprime.chromatictooltipscompat.util.NEITargetSanitizer;
+import com.slprime.chromatictooltipscompat.util.WailaTooltipManager;
 
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 
 public class ClientProxy extends CommonProxy implements IResourceManagerReloadListener {
 
-    public static ItemStack chromatic$currentStack;
+    public ItemStack chromatic$currentStack;
+    private WailaTooltipManager wailaTooltipManager;
 
     @Override
     public void postInit(FMLPostInitializationEvent event) {
@@ -92,6 +95,11 @@ public class ClientProxy extends CommonProxy implements IResourceManagerReloadLi
             ModularUI2Handler.registerHandler();
         }
 
+        if (CompatConfig.wailaEnabled && Loader.isModLoaded(ModIds.WAILA)) {
+            wailaTooltipManager = new WailaTooltipManager();
+            MinecraftForge.EVENT_BUS.register(wailaTooltipManager);
+        }
+
         if (TooltipUtils.mc()
             .getResourceManager() instanceof IReloadableResourceManager manager) {
             manager.registerReloadListener(this);
@@ -106,6 +114,10 @@ public class ClientProxy extends CommonProxy implements IResourceManagerReloadLi
     @Override
     public void onResourceManagerReload(IResourceManager resourceManager) {
         CompatHandler.reload();
+    }
+
+    public WailaTooltipManager getWailaTooltipManager() {
+        return wailaTooltipManager;
     }
 
 }

@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 
-import com.slprime.chromatictooltipscompat.ClientProxy;
+import com.slprime.chromatictooltipscompat.ChromaticTooltipsCompat;
 
 import betterquesting.api.utils.BigItemStack;
 import betterquesting.api2.client.gui.controls.PanelButton;
@@ -43,7 +43,7 @@ public abstract class PanelItemSlotMixin {
             ttStack = oreVariants.get((int) (System.currentTimeMillis() / 1000D) % oreVariants.size());
         }
 
-        ClientProxy.chromatic$currentStack = ttStack != null ? ttStack.getBaseStack() : null;
+        ChromaticTooltipsCompat.clientProxy().chromatic$currentStack = ttStack != null ? ttStack.getBaseStack() : null;
 
         return Arrays.asList("");
     }

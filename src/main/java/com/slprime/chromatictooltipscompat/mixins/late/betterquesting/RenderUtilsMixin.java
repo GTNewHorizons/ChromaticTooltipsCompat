@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 
 import com.slprime.chromatictooltips.TooltipHandler;
+import com.slprime.chromatictooltipscompat.ChromaticTooltipsCompat;
 import com.slprime.chromatictooltipscompat.ClientProxy;
 
 import betterquesting.api.utils.RenderUtils;
@@ -25,9 +26,11 @@ public class RenderUtilsMixin {
         int screenWidth, int screenHeight, int maxTextWidth, FontRenderer font) {
         ItemStack effectiveStack = stack;
 
-        if (effectiveStack == null && ClientProxy.chromatic$currentStack != null) {
-            effectiveStack = ClientProxy.chromatic$currentStack;
-            ClientProxy.chromatic$currentStack = null;
+        final ClientProxy clientProxy = ChromaticTooltipsCompat.clientProxy();
+
+        if (effectiveStack == null && clientProxy.chromatic$currentStack != null) {
+            effectiveStack = clientProxy.chromatic$currentStack;
+            clientProxy.chromatic$currentStack = null;
         }
 
         TooltipHandler.drawHoveringText(
